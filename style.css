@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f3f4f6;
+    color: #111827;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    text-align: center;
+    padding: 55px 15px;
+}
+
+header h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    opacity: 0.75;
+    margin-top: 6px;
+}
+
+/* ================= BUSCA ================= */
+.busca {
+    width: 90%;
+    max-width: 520px;
+    margin: 30px auto;
+}
+
+.busca input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+    transition: .2s;
+}
+
+.busca input:focus {
+    border-color: #111827;
+    box-shadow: 0 0 0 4px rgba(17,24,39,0.12);
+}
+
+/* ================= GRID ================= */
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding-bottom: 70px;
+}
+
+/* ================= CARD ================= */
+.card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+}
+
+/* ================= CARROSSEL ================= */
+.carrossel {
+    position: relative;
+    height: 390px;
+    background: #e5e7eb;
+    overflow: hidden;
+}
+
+.carrossel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: none;
+}
+
+.carrossel img.active {
+    display: block;
+}
+
+/* ================= SETAS (NOVO DESIGN PREMIUM) ================= */
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    cursor: pointer;
+
+    background: rgba(255,255,255,0.85);
+    color: #111827;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+    transition: .2s;
+    backdrop-filter: blur(6px);
+}
+
+.seta:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.esquerda { left: 12px; }
+.direita { right: 12px; }
+
+/* ================= INFO ================= */
+.info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.info h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.preco {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+.descricao {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+/* ================= BOTÃO ================= */
+.botao {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: white;
+
+    padding: 13px;
+    border-radius: 12px;
+
+    font-weight: 600;
+    transition: .2s;
+}
+
+.botao:hover {
+    transform: scale(1.02);
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .carrossel {
+        height: 320px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+}
